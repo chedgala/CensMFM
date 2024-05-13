@@ -1,8 +1,8 @@
 Package: CensMFM
 Type: Package
 Title: Finite Mixture of Multivariate Censored/Missing Data
-Version: 3.0
-Date: 2023-01-28
+Version: 3.1
+Date: 2024-05-13
 Authors@R: c(
     person("Francisco H. C.", "de Alencar", email = "hildemardealencar@gmail.com", role = c("aut", "cre")),
     person("Christian E.", "Galarza", email = "cgalarza88@gmail.com", role = "aut"),
