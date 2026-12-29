@@ -225,11 +225,9 @@ You can also run `citation("CensMFM")` in R.
 
 ## References
 
-* Cabral, C. R. B., Lachos, V. H., & Prates, M. O. (2012). Multivariate mixture modeling using skew-normal independent distributions. *Computational Statistics & Data Analysis*, 56(1), 126–142. [doi:10.1016/j.csda.2011.06.026](https://doi.org/10.1016/j.csda.2011.06.026)
 * de Alencar, F. H. C., Galarza, C. E., Matos, L. A., & Lachos, V. H. (2022). Finite mixture modeling of censored and missing data using the multivariate skew-normal distribution. *Advances in Data Analysis and Classification*, 16(3), 521–557. [doi:10.1007/s11634-021-00448-5](https://doi.org/10.1007/s11634-021-00448-5)
 * Galarza, C. E., Matos, L. A., Dey, D. K., & Lachos, V. H. (2022). On moments of folded and doubly truncated multivariate extended skew-normal distributions. *Journal of Computational and Graphical Statistics*, 31(2), 455–465. [doi:10.1080/10618600.2021.2000869](https://doi.org/10.1080/10618600.2021.2000869)
 * Lachos, V. H., Moreno, E. J. L., Chen, K., & Cabral, C. R. B. (2017). Finite mixture modeling of censored data using the multivariate Student-*t* distribution. *Journal of Multivariate Analysis*, 159, 151–167. [doi:10.1016/j.jmva.2017.05.005](https://doi.org/10.1016/j.jmva.2017.05.005)
-* Prates, M. O., Lachos, V. H., & Cabral, C. R. B. (2013). `mixsmsn`: Fitting finite mixture of scale mixture of skew-normal distributions. *Journal of Statistical Software*, 54(12), 1–20. [doi:10.18637/jss.v054.i12](https://doi.org/10.18637/jss.v054.i12)
 
 ## Authors & Maintainer
 
