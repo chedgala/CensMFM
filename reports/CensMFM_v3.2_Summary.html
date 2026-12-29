@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>CensMFM v3.2 Modernization, Bug-Fix &amp; Optimization Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1f2933; background: #f5f7fa; margin: 0; padding: 24px; line-height: 1.5; }
+  .wrap { max-width: 960px; margin: 0 auto; background: #fff; padding: 30px 36px; border-radius: 12px; box-shadow: 0 2px 14px rgba(16,42,67,0.08); }
+  h1 { margin: 0 0 6px 0; color: #102a43; font-size: 26px; }
+  .sub { color: #52606d; margin: 0 0 22px 0; font-size: 14px; }
+  h2 { color: #102a43; border-bottom: 2px solid #d9e2ec; padding-bottom: 6px; margin-top: 28px; font-size: 19px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 18px 0; }
+  .card { background: #f0f4f8; border-left: 4px solid #1f6f8b; padding: 12px 14px; border-radius: 6px; }
+  .card .val { font-size: 23px; font-weight: 700; color: #102a43; }
+  .card .lbl { font-size: 12px; color: #52606d; text-transform: uppercase; letter-spacing: 0.4px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px 0; font-size: 13px; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid #e4e7eb; text-align: left; }
+  th { background: #f0f4f8; color: #243b53; font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.badge { font-weight: 700; color: #0b6e4f; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+  .tab-btn { border: 1px solid #bcccdc; background: #f0f4f8; color: #243b53; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; }
+  .tab-btn.active { background: #1f6f8b; color: #fff; border-color: #1f6f8b; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .note { background: #fffbea; border-left: 4px solid #f0b429; padding: 10px 14px; border-radius: 6px; font-size: 13px; margin: 14px 0; }
+  code { background: #f0f4f8; padding: 1px 5px; border-radius: 3px; font-size: 12.5px; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .wrap { box-shadow: none; padding: 10px; }
+    .tabs { display: none; }
+    .tab-panel { display: block !important; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>CensMFM v3.2 &mdash; Modernization, Bug Fixes &amp; Optimization</h1>
+  <p class="sub">Generated 2026-12-29 &bull; Windows 11 x64 &bull; R 4.5.0 &bull; MomTrunc 6.2.0 &bull; Self-contained report</p>
+
+  <div class="cards">
+    <div class="card"><div class="val">980.0x</div><div class="lbl">Peak RNG Speedup (rMSN)</div></div>
+    <div class="card"><div class="val">38.7x</div><div class="lbl">SN Contour Speedup</div></div>
+    <div class="card"><div class="val">12.0x</div><div class="lbl">Student-t EM Speedup</div></div>
+    <div class="card"><div class="val">2 Removed</div><div class="lbl">Direct Imports Dropped</div></div>
+    <div class="card"><div class="val">49 / 49</div><div class="lbl">testthat Checks Passing</div></div>
+  </div>
+
+  <div class="note">
+    <strong>Simplified dependencies &amp; maintainer transfer:</strong> Direct dependencies on <code>mvtnorm</code> and <code>tlrmvnmvt</code> were removed; all Normal and Student-t rectangle probabilities now route through <code>MomTrunc::pmvnormt()</code> (with vectorized Cholesky density helpers). Maintainer role (<code>cre</code>) transfers from Francisco H. C. de Alencar to Christian E. Galarza (<code>cgalarza88@gmail.com</code>).
+  </div>
+
+  <h2>1. Benchmark Speedups (Median of 3 Runs, Exact Same Inputs)</h2>
+  <svg viewBox="0 0 820 226" width="100%" style="max-width:820px;background:#fafcfe;border:1px solid #d9e2ec;border-radius:8px;margin:8px 0;">
+      <text x="265" y="24" font-size="14" font-weight="700" fill="#102a43">Simulation &amp; Contour Speedup (log scale, CensMFM 3.1 -> 3.2)</text>
+      <g><title>rMSN  n=5000 p=2: 1.4700 s -> 0.0015 s (99.9% reduction, 980.00x)</title>
+        <text x="255" y="61" text-anchor="end" font-size="12" fill="#24303c">rMSN  n=5000 p=2</text>
+        <rect x="265" y="47" width="382.6" height="20" rx="3" fill="#1f6f8b" opacity="0.90"/>
+        <text x="654.6" y="61" font-size="11.5" font-weight="600" fill="#1a2530">980.0x (99.9%)</text>
+      </g>
+<g><title>rMSN  n=5000 p=5: 1.8500 s -> 0.0027 s (99.9% reduction, 693.75x)</title>
+        <text x="255" y="91" text-anchor="end" font-size="12" fill="#24303c">rMSN  n=5000 p=5</text>
+        <rect x="265" y="77" width="363.4" height="20" rx="3" fill="#1f6f8b" opacity="0.90"/>
+        <text x="635.4" y="91" font-size="11.5" font-weight="600" fill="#1a2530">693.7x (99.9%)</text>
+      </g>
+<g><title>rMMSN n=2000 g=2 p=2 SN each=T: 0.6000 s -> 0.0015 s (99.7% reduction, 400.00x)</title>
+        <text x="255" y="121" text-anchor="end" font-size="12" fill="#24303c">rMMSN n=2000 g=2 p=2 SN each=T</text>
+        <rect x="265" y="107" width="332.9" height="20" rx="3" fill="#1f6f8b" opacity="0.90"/>
+        <text x="604.9" y="121" font-size="11.5" font-weight="600" fill="#1a2530">400.0x (99.7%)</text>
+      </g>
+<g><title>rMMSN.contour SN slice=100: 16.6400 s -> 0.4300 s (97.4% reduction, 38.70x)</title>
+        <text x="255" y="151" text-anchor="end" font-size="12" fill="#24303c">rMMSN.contour SN slice=100</text>
+        <rect x="265" y="137" width="204.5" height="20" rx="3" fill="#1f6f8b" opacity="0.90"/>
+        <text x="476.5" y="151" font-size="11.5" font-weight="600" fill="#1a2530">38.7x (97.4%)</text>
+      </g>
+<g><title>rMMSN.contour t  slice=100: 4.2300 s -> 0.3900 s (90.8% reduction, 10.85x)</title>
+        <text x="255" y="181" text-anchor="end" font-size="12" fill="#24303c">rMMSN.contour t  slice=100</text>
+        <rect x="265" y="167" width="137.3" height="20" rx="3" fill="#1f6f8b" opacity="0.90"/>
+        <text x="409.3" y="181" font-size="11.5" font-weight="600" fill="#1a2530">10.8x (90.8%)</text>
+      </g>
+    </svg>
+<svg viewBox="0 0 820 256" width="100%" style="max-width:820px;background:#fafcfe;border:1px solid #d9e2ec;border-radius:8px;margin:8px 0;">
+      <text x="265" y="24" font-size="14" font-weight="700" fill="#102a43">EM Fitting Speedup (CensMFM 3.1 -> 3.2)</text>
+      <g><title>fit.FMMSNC Normal lc n=200 g=2 p=2: 1.6400 s -> 0.2000 s (87.8% reduction, 8.20x)</title>
+        <text x="255" y="61" text-anchor="end" font-size="12" fill="#24303c">fit.FMMSNC Normal lc n=200 g=2 p=2</text>
+        <rect x="265" y="47" width="262.2" height="20" rx="3" fill="#2a9d8f" opacity="0.90"/>
+        <text x="534.2" y="61" font-size="11.5" font-weight="600" fill="#1a2530">8.2x (87.8%)</text>
+      </g>
+<g><title>fit.FMMSNC t(4,5) lc n=200 g=2 p=2: 3.5900 s -> 0.3000 s (91.6% reduction, 11.97x)</title>
+        <text x="255" y="91" text-anchor="end" font-size="12" fill="#24303c">fit.FMMSNC t(4,5) lc n=200 g=2 p=2</text>
+        <rect x="265" y="77" width="382.6" height="20" rx="3" fill="#2a9d8f" opacity="0.90"/>
+        <text x="654.6" y="91" font-size="11.5" font-weight="600" fill="#1a2530">12.0x (91.6%)</text>
+      </g>
+<g><title>fit.FMMSNC Normal lc n=300 g=3 p=3: 8.2200 s -> 1.0400 s (87.3% reduction, 7.90x)</title>
+        <text x="255" y="121" text-anchor="end" font-size="12" fill="#24303c">fit.FMMSNC Normal lc n=300 g=3 p=3</text>
+        <rect x="265" y="107" width="252.7" height="20" rx="3" fill="#2a9d8f" opacity="0.90"/>
+        <text x="524.7" y="121" font-size="11.5" font-weight="600" fill="#1a2530">7.9x (87.3%)</text>
+      </g>
+<g><title>fit.FMMSNC SN miss20% n=200 g=2 p=2: 19.3600 s -> 3.6800 s (81.0% reduction, 5.26x)</title>
+        <text x="255" y="151" text-anchor="end" font-size="12" fill="#24303c">fit.FMMSNC SN miss20% n=200 g=2 p=2</text>
+        <rect x="265" y="137" width="168.2" height="20" rx="3" fill="#2a9d8f" opacity="0.90"/>
+        <text x="440.2" y="151" font-size="11.5" font-weight="600" fill="#1a2530">5.3x (81.0%)</text>
+      </g>
+<g><title>fit.FMMSNC SN lc n=200 g=2 p=2: 25.9300 s -> 15.7200 s (39.4% reduction, 1.65x)</title>
+        <text x="255" y="181" text-anchor="end" font-size="12" fill="#24303c">fit.FMMSNC SN lc n=200 g=2 p=2</text>
+        <rect x="265" y="167" width="52.7" height="20" rx="3" fill="#2a9d8f" opacity="0.90"/>
+        <text x="324.7" y="181" font-size="11.5" font-weight="600" fill="#1a2530">1.6x (39.4%)</text>
+      </g>
+<g><title>fit.FMMSNC SN lc cal.im=T n=200 g=2: 31.8100 s -> 16.4500 s (48.3% reduction, 1.93x)</title>
+        <text x="255" y="211" text-anchor="end" font-size="12" fill="#24303c">fit.FMMSNC SN lc cal.im=T n=200 g=2</text>
+        <rect x="265" y="197" width="61.8" height="20" rx="3" fill="#2a9d8f" opacity="0.90"/>
+        <text x="333.8" y="211" font-size="11.5" font-weight="600" fill="#1a2530">1.9x (48.3%)</text>
+      </g>
+    </svg>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('sim', this)">Simulation &amp; Contour</button>
+    <button class="tab-btn" onclick="showTab('em', this)">EM Fitting</button>
+    <button class="tab-btn" onclick="showTab('parity', this)">Numerical Parity</button>
+  </div>
+
+  <div id="tab-sim" class="tab-panel active">
+    <table>
+      <thead><tr><th>Benchmark</th><th class="num">v3.1 (s)</th><th class="num">v3.2 (s)</th><th class="num">% Reduction</th><th class="num">Speedup</th></tr></thead>
+      <tbody><tr><td><code>rMSN  n=5000 p=2</code></td><td class='num'>1.4700</td><td class='num'>0.0015</td><td class='num'>99.9%</td><td class='num badge'>980.00x</td></tr>
+<tr><td><code>rMSN  n=5000 p=5</code></td><td class='num'>1.8500</td><td class='num'>0.0027</td><td class='num'>99.9%</td><td class='num badge'>693.75x</td></tr>
+<tr><td><code>rMMSN n=2000 g=2 p=2 SN each=T</code></td><td class='num'>0.6000</td><td class='num'>0.0015</td><td class='num'>99.8%</td><td class='num badge'>400.00x</td></tr>
+<tr><td><code>rMMSN.contour SN slice=100</code></td><td class='num'>16.6400</td><td class='num'>0.4300</td><td class='num'>97.4%</td><td class='num badge'>38.70x</td></tr>
+<tr><td><code>rMMSN.contour t  slice=100</code></td><td class='num'>4.2300</td><td class='num'>0.3900</td><td class='num'>90.8%</td><td class='num badge'>10.85x</td></tr></tbody>
+    </table>
+  </div>
+
+  <div id="tab-em" class="tab-panel">
+    <table>
+      <thead><tr><th>Benchmark</th><th class="num">v3.1 (s)</th><th class="num">v3.2 (s)</th><th class="num">% Reduction</th><th class="num">Speedup</th></tr></thead>
+      <tbody><tr><td><code>fit.FMMSNC Normal lc n=200 g=2 p=2</code></td><td class='num'>1.6400</td><td class='num'>0.2000</td><td class='num'>87.8%</td><td class='num badge'>8.20x</td></tr>
+<tr><td><code>fit.FMMSNC t(4,5) lc n=200 g=2 p=2</code></td><td class='num'>3.5900</td><td class='num'>0.3000</td><td class='num'>91.6%</td><td class='num badge'>11.97x</td></tr>
+<tr><td><code>fit.FMMSNC Normal lc n=300 g=3 p=3</code></td><td class='num'>8.2200</td><td class='num'>1.0400</td><td class='num'>87.3%</td><td class='num badge'>7.90x</td></tr>
+<tr><td><code>fit.FMMSNC SN miss20% n=200 g=2 p=2</code></td><td class='num'>19.3600</td><td class='num'>3.6800</td><td class='num'>81.0%</td><td class='num badge'>5.26x</td></tr>
+<tr><td><code>fit.FMMSNC SN lc n=200 g=2 p=2</code></td><td class='num'>25.9300</td><td class='num'>15.7200</td><td class='num'>39.4%</td><td class='num badge'>1.65x</td></tr>
+<tr><td><code>fit.FMMSNC SN lc cal.im=T n=200 g=2</code></td><td class='num'>31.8100</td><td class='num'>16.4500</td><td class='num'>48.3%</td><td class='num badge'>1.93x</td></tr></tbody>
+    </table>
+    <p style="font-size:12.5px;color:#52606d;"><strong>Profiling note (<code>Rprof</code> on <code>fit_sn_lc</code>):</strong> <code>CensMFM</code>&rsquo;s own EM code now accounts for &lt; 1% of runtime (0.04 s of 5.63 s); <strong>89.9%</strong> sits inside <code>MomTrunc::meanvarTMD(dist = "SN")</code> (<code>Kan.RC</code> &rarr; <code>.pmv_alpha</code>).</p>
+  </div>
+
+  <div id="tab-parity" class="tab-panel">
+    <table>
+      <thead><tr><th>Case</th><th class="num">logLik v3.1</th><th class="num">logLik v3.2</th><th class="num">&Delta;logLik</th><th class="num">max|&Delta;&mu;|</th><th class="num">max|&Delta;&pi;|</th><th class="num">Iter (3.1/3.2)</th></tr></thead>
+      <tbody><tr><td><code>fit_n_lc</code></td><td class='num'>-732.0712</td><td class='num'>-732.0704</td><td class='num'>+0.0008</td><td class='num'>0.00565</td><td class='num'>0.00104</td><td class='num'>5 / 5</td></tr>
+<tr><td><code>fit_sn_lc</code></td><td class='num'>-721.7478</td><td class='num'>-721.7539</td><td class='num'>-0.0061</td><td class='num'>0.00101</td><td class='num'>0.00001</td><td class='num'>18 / 18</td></tr>
+<tr><td><code>fit_sn_im</code></td><td class='num'>-721.7478</td><td class='num'>-721.7539</td><td class='num'>-0.0061</td><td class='num'>0.00101</td><td class='num'>0.00001</td><td class='num'>18 / 18</td></tr>
+<tr><td><code>fit_t_lc</code></td><td class='num'>-737.3675</td><td class='num'>-737.3677</td><td class='num'>-0.0002</td><td class='num'>0.00426</td><td class='num'>0.00091</td><td class='num'>7 / 7</td></tr>
+<tr><td><code>fit_sn_mis</code></td><td class='num'>-613.8149</td><td class='num'>-613.8189</td><td class='num'>-0.0041</td><td class='num'>0.00105</td><td class='num'>0.00004</td><td class='num'>28 / 28</td></tr>
+<tr><td><code>fit_n3_lc</code></td><td class='num'>-1720.5859</td><td class='num'>-1720.5958</td><td class='num'>-0.0099</td><td class='num'>0.01166</td><td class='num'>0.00164</td><td class='num'>9 / 11</td></tr></tbody>
+    </table>
+  </div>
+
+  <h2>2. Key Bugs Fixed &amp; Engineering Improvements</h2>
+  <ul>
+    <li><strong>Information matrix (<code>cal.im = TRUE</code>):</strong> Fixed <code>type = "shitfed"</code> crash in <code>family = "t"</code>, fixed zeroed observed/cross-product blocks in <code>uyy</code> for partially censored <code>family = "Normal"</code>, fixed swapped <code>shape</code>/<code>alpha</code> SE labels for <code>family = "SN"</code>, and fixed <code>g &ge; 4</code> column ordering via preallocated canonical score matrices.</li>
+    <li><strong>EM engine correctness:</strong> Fixed mid-M-step component reordering and premature <code>pii[g]</code> updating inside <code>for (j in 1:g)</code>; fixed <code>lkante = 1</code> early-stop risk and <code>count &lt;= iter.max</code> off-by-one; fixed posterior-weighted <code>yest</code>; honored <code>kmeans.param</code>; added <code>drop = FALSE</code> on 1-row/1-col slices; switched Student-t <code>U0</code> ratios to <code>log2</code> space; replaced <code>gamma()</code> ratios in <code>denMT()</code> with <code>lgamma()</code>.</li>
+    <li><strong>Performance:</strong> Single-pass weighted density matrix per EM iteration (eliminates <code>g</code> redundant full-dataset sweeps); vectorized uncensored M-step via BLAS <code>crossprod()</code>; hoisted matrix decompositions and derivative bases outside loops; skipped censored component weights <code>Zij &lt; 1e-14</code>; replaced <code>kronecker()</code> in <code>uni.Gama = TRUE</code>; vectorized <code>rMSN()</code> and contour grid densities.</li>
+    <li><strong>Hygiene:</strong> Consolidated 10 legacy R files into 7 cohesive modules; removed tracked <code>.Rproj.user</code>, <code>.RData</code>, <code>.Rhistory</code>, and <code>desktop.ini</code> clutter; fixed <code>man/*.Rd</code> typos; added 49-assertion <code>testthat</code> edition 3 suite.</li>
+  </ul>
+</div>
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+}
+</script>
+</body>
+</html>

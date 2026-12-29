@@ -35,15 +35,15 @@ Prates, M. O., Lachos, V. H., & Cabral, C. (2013). mixsmsn: Fitting finite mixtu
 
 C.E. Galarza, L.A. Matos, D.K. Dey & V.H. Lachos. (2019) On Moments of Folded and Truncated Multivariate Extended Skew-Normal Distributions. Technical report. ID 19-14. University of Connecticut.
 
-F.H.C. de Alencar, C.E. Galarza, L.A. Matos & V.H. Lachos. (2019) Finite Mixture Modeling of Censored and Missing Data Using the Multivariate Skew-Normal Distribution. echnical report. ID 19-31. University of Connecticut.
+F.H.C. de Alencar, C.E. Galarza, L.A. Matos & V.H. Lachos. (2019) Finite Mixture Modeling of Censored and Missing Data Using the Multivariate Skew-Normal Distribution. Technical report. ID 19-31. University of Connecticut.
 }
 \author{
-Francisco H. C. de Alencar \email{hildemardealencar@gmail.com},
 Christian E. Galarza \email{cgalarza88@gmail.com},
+Francisco H. C. de Alencar \email{hildemardealencar@gmail.com},
 Victor Hugo Lachos \email{hlachos@uconn.edu} and
 Larissa A. Matos \email{larissam@ime.unicamp.br}
 
-Maintainer: Francisco H. C. de Alencar \email{hildemardealencar@gmail.com}
+Maintainer: Christian E. Galarza \email{cgalarza88@gmail.com}
 }
 
 %% ~Make other sections like Warning with \section{Warning }{....} ~

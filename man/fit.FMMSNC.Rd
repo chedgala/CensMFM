@@ -80,7 +80,7 @@ It returns a list that depending of the case, it returns one or more of the foll
   \item{Sigma}{a list with \eqn{g} components, where each component is a matrix with dimension \eqn{p}x\eqn{p} containing the estimated values of the scale matrix.}
   \item{Gamma}{a list with \eqn{g} components, where each component is a matrix with dimension \eqn{p}x\eqn{p} containing the estimated values of the \eqn{Gamma} scale matrix.}
   \item{shape}{a list with \eqn{g} components, where each component is a vector with dimension \eqn{p} containing the estimated values of the skewness parameter.}
-  \item{nu}{a vector with one element containing the value of the degreees of freedom \eqn{nu} parameter.}
+  \item{nu}{a vector with \eqn{g} elements containing the value of the degrees of freedom \eqn{nu} parameter.}
   \item{pii}{a vector with \eqn{g} elements containing the estimated values of the weights \eqn{pii}.}
    \item{Zij}{a \eqn{n} x \eqn{p} matrix containing the estimated weights values of the subjects for each group.}
   \item{yest}{a \eqn{n} x \eqn{p} matrix containing the estimated values of \eqn{y}.}
@@ -100,15 +100,15 @@ Prates, M. O., Lachos, V. H., & Cabral, C. (2013). mixsmsn: Fitting finite mixtu
 
 C.E. Galarza, L.A. Matos, D.K. Dey & V.H. Lachos. (2019) On Moments of Folded and Truncated Multivariate Extended Skew-Normal Distributions. Technical report. ID 19-14. University of Connecticut.
 
-F.H.C. de Alencar, C.E. Galarza, L.A. Matos & V.H. Lachos. (2019) Finite Mixture Modeling of Censored and Missing Data Using the Multivariate Skew-Normal Distribution. echnical report. ID 19-31. University of Connecticut.
+F.H.C. de Alencar, C.E. Galarza, L.A. Matos & V.H. Lachos. (2019) Finite Mixture Modeling of Censored and Missing Data Using the Multivariate Skew-Normal Distribution. Technical report. ID 19-31. University of Connecticut.
 }
 \author{
-Francisco H. C. de Alencar \email{hildemardealencar@gmail.com},
 Christian E. Galarza \email{cgalarza88@gmail.com},
+Francisco H. C. de Alencar \email{hildemardealencar@gmail.com},
 Victor Hugo Lachos \email{hlachos@uconn.edu} and
 Larissa A. Matos \email{larissam@ime.unicamp.br}
 
-Maintainer: Francisco H. C. de Alencar \email{hildemardealencar@gmail.com}
+Maintainer: Christian E. Galarza \email{cgalarza88@gmail.com}
 }
 \note{
 The \code{uni.Gama} parameter refers to the \eqn{\Gamma} matrix for the Skew-normal distribution, while for the normal and student-t distribution, this parameter refers to the \eqn{\Sigma} matrix.

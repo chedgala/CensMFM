@@ -1,13 +1,5 @@
-export("fit.FMMSNC","rMSN","rMMSN","rMMSN.contour")
-importFrom("stats", "dnorm", "dt", "kmeans", "mahalanobis", "na.omit",
-               "pnorm", "pt", "rgamma", "rmultinom", "rnorm", "runif",
-               "var")
-importFrom("mvtnorm","rmvnorm","dmvnorm","dmvt","pmvnorm")
-importFrom("MomTrunc","pmvESN","meanvarTMD","onlymeanTMD","dmvESN","pmvSN")
-#importFrom("moments","skewness")
-#importFrom("mnormt","sadmvt")
-importFrom("tlrmvnmvt","pmvn","pmvt","GenzBretz")
+export("fit.FMMSNC", "rMSN", "rMMSN", "rMMSN.contour")
+importFrom("stats", "dnorm", "kmeans", "na.omit", "pnorm", "rmultinom", "rnorm", "var")
+importFrom("MomTrunc", "pmvnormt", "pmvESN", "pmvSN", "meanvarTMD", "onlymeanTMD")
 import("ggplot2")
-#import("devtools")
-#library(gridExtra)
-importFrom("gridExtra","grid.arrange")
+importFrom("gridExtra", "grid.arrange")
