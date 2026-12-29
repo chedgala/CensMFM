@@ -15,7 +15,20 @@
 
 ## R CMD check results
 
-Local `R CMD check --as-cran --run-donttest` on Windows 11 x64 (R 4.5.0):
+### Win-Builder (`R-devel`)
+
+Checked on Windows Server 2022 x64 (`R Under development (unstable) (2026-12-27 r91164 ucrt)`, GCC 14.3.0, checked `2026-12-29 15:49:15 UTC`, https://win-builder.r-project.org/AI0Ds0H2UJSs):
+
+0 errors | 0 warnings | 1 note
+
+* `checking CRAN incoming feasibility ... NOTE`:
+  `New maintainer: Christian E. Galarza <cgalarza88@gmail.com>` (expected
+  maintainer transfer from Francisco H. C. de Alencar
+  `<hildemardealencar@gmail.com>`).
+
+### Local (`R CMD check --as-cran --run-donttest`)
+
+Windows 11 x64 (R 4.5.0):
 
 0 errors | 0 warnings | 5 notes
 

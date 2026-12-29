@@ -8,3 +8,4 @@
 \.tar\.gz$
 \.Rcheck$
 ^README\.md$
+^man/figures$
